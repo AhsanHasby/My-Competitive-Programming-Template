@@ -1,35 +1,30 @@
 #include<iostream>
+
 using namespace std;
 using ll = long long;
 
-void gear2() {
-    ll n;
-    cin >> n;
-    ll mx = 1, moves = 0;
-    cin >> mx;
-    n--;
-    while(n--) {
-        ll x; 
-        cin >> x;
-        
-        if (x < mx) {
-            moves += mx-x;
-        }
-        else {
-            mx = x;
-        }
-    }
-    cout << moves;
+const ll MOD = 1e9+7;
 
-}
+#define BANKAI ios_base::sync_with_stdio(0), cin.tie(0), cout.tie(0);
 
 int main () {
-    ios_base::sync_with_stdio(0);
-    cin.tie(0), cout.tie(0);
+    BANKAI;
 
-    int test = 1;
-    //cin >> test;
-    while (test--) gear2();
-    
+    int t;
+    cin >> t;
+    while(t--) {
+        ll x, y;
+        cin >> x >> y;
+
+        if(min(x,y)*2 < max(x,y)) {
+            cout << "NO\n";
+        }
+        else if((x+y)%3 == 0) {
+            cout << "YES\n";
+        }
+        else cout << "NO\n";
+
+    }
+
     return 0;
 }
